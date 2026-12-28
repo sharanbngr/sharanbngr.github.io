@@ -215,8 +215,14 @@ html.dark .prose {
   margin-bottom: 0.75rem;
   padding-left: 0.25rem;
 }
+/* Links in news items: grey, no underline; white on hover so they still read as links. */
 .resume-biography .news-list a {
-  text-decoration: underline;
+  color: #b6b7b8;
+  text-decoration: none;
+  font-style: italic;
+}
+.resume-biography .news-list a:hover {
+  color: #fff;
 }
 .resume-biography .news-more {
   display: inline-block;
