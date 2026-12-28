@@ -18,6 +18,7 @@ sections:
         education: ""
         experience: ""
         interests: "Research Interests"
+      news_count: 3   # how many items from content/news.md to show in the homepage News list
     design:
       background:
         gradient_mesh:

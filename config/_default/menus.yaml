@@ -16,3 +16,6 @@ main:
   - name: Experience
     url: experience/
     weight: 20
+  - name: Education
+    url: experience/#education
+    weight: 15

@@ -14,7 +14,7 @@
 /* Homepage biography: no extra band under the navbar.
    The block adds up to 8rem of its own padding on top of the section's. */
 .hbb-section:has(> .resume-biography) {
-  padding-top: 0;
+  padding-top: 2;
 }
 .resume-biography {
   padding-top: 2rem;
@@ -183,7 +183,7 @@ html.dark .prose {
 .resume-biography .md\:col-span-8 .flex-wrap.gap-3 {
   max-width: none;
   column-gap: 2rem;
-  row-gap: 0.5rem;
+  row-gap: 1.25rem;
 }
 .resume-biography .md\:col-span-8 .flex-wrap.gap-3 > span {
   background: none !important;
@@ -191,6 +191,8 @@ html.dark .prose {
   padding: 0;
   color: #fff !important;
   font-weight: 500;
+  font-size: 1.25rem;   /* theme: 1rem; same size as the summary text */
+  line-height: 1.6;
 }
 
 /* Under the summary: research interests + education on the left, news on the right. */
@@ -259,4 +261,11 @@ html.dark .prose {
   .hbb-section .resume-biography .md\:col-span-4 {
     visibility: hidden;
   }
+}
+
+/* Header tabs that jump to a heading (e.g. Education -> /experience/#education):
+   stop the heading short of the sticky navbar so it isn't hidden under it. */
+#experience,
+#education {
+  scroll-margin-top: calc(77px + 1.5rem);
 }

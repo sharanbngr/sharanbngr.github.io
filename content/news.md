@@ -10,7 +10,7 @@ title: "News"
   Keep each item on a single line.
   The items below are starters taken from your papers and awards: check and edit them.
 -->
-- Dec 2026: Check out the [GWTC-6.0 catalog and accompanying papers](https://pnp.ligo.org/ppcomm/Papers.html) from LIGO-Virgo-KAGRA, including a paper on what this means for [black hole and neutron star populations](https://ligo.org/science-summaries/O4c_astro_distrib/)
+- Dec 2026: Check out the [GWTC-6.0 catalog and accompanying papers](https://pnp.ligo.org/ppcomm/Papers.html) from LIGO-Virgo-KAGRA, including implications for [black hole and neutron star populations](https://ligo.org/science-summaries/O4c_astro_distrib/)
 - Dec 2026: I was awarded the the OzGrav Scientific Achievement Award (Discovery theme) at the 2026 OzGrav retreat!
 - July 2026: My paper on [Evidence for Three Subpopulations of Merging Binary Black Holes](/publications/2025-ar-xiv-250915646-b/) is published in *Physical Review Letters* as an Editors' Suggestion. Check out [this lovely article](https://physics.aps.org/articles/v19/96) in Physics about it. 
 - May 2026: Check out the [GWTC-5.0: Population Properties of Merging Compact Binaries](/publications/2026-ar-xiv-260527226-t/) by LIGO-Virgo-KAGRA. I chaired the paper's editorial team. This is a part of GWTC-5.0 catalog release
