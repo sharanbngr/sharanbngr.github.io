@@ -1,6 +1,5 @@
 ---
-title: Measuring angular N -point correlations of binary black hole merger gravitational-wave
-  events with hierarchical Bayesian inference
+title: 'Measuring angular N-point correlations of binary black hole merger gravitational-wave events with hierarchical Bayesian inference'
 authors:
 - Sharan Banagiri
 - Vuk Mandic

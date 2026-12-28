@@ -1,6 +1,5 @@
 ---
-title: 'Unified p$_astro$ for gravitational waves: Consistently combining information
-  from multiple search pipelines'
+title: 'A Unified $p_\mathrm{astro}$ for Gravitational Waves: Consistently Combining Information from Multiple Search Pipelines'
 authors:
 - Sharan Banagiri
 - Christopher P.~L. Berry

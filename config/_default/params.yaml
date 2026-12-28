@@ -6,7 +6,7 @@ hugoblox:
     tagline: Gravitational-wave Astrophysicist | OzGrav Fellow
     description: "Dr. Sharan Banagiri is a gravitational-wave astrophysicist and black hole wrangler based at Monash University in Melbourne. "
   theme:
-    mode: system
+    mode: dark
     pack: marine
     colors:
       primary: ""
@@ -25,7 +25,7 @@ hugoblox:
     sticky: true
     align: center
     search: true
-    theme_toggle: true
+    theme_toggle: false
   footer:
     style: minimal
     language_switcher: true

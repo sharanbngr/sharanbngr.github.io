@@ -1,6 +1,5 @@
 ---
-title: Unresolved stochastic background from compact binary mergers detectable by
-  next-generation ground-based gravitational-wave observatories
+title: 'The unresolved stochastic background from compact binary mergers detectable by next-generation ground-based gravitational-wave observatories'
 authors:
 - Darsan S. Bellie
 - Sharan Banagiri

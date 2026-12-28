@@ -1,6 +1,5 @@
 ---
-title: Multiwavelength observations of cosmological phase transitions using LISA and
-  Cosmic Explorer
+title: 'Multi-wavelength observations of cosmological phase transitions using LISA and Cosmic Explorer'
 authors:
 - Margot Fitz Axen
 - Sharan Banagiri

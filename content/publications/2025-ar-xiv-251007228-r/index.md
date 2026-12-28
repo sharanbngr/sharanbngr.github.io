@@ -1,11 +1,11 @@
 ---
-title: 'GW231123: extreme spins or microglitches?'
+title: 'Revisiting GW231123: More glitch, less spin, and a lower mass ratio'
 authors:
 - Anarya Ray
 - Sharan Banagiri
 - Eric Thrane
 - Paul D. Lasky
-date: '2025-10-01'
+date: '2025-10-08'
 publishDate: '2026-01-14T10:43:06.178344Z'
 publication_types:
 - article-journal

@@ -8,12 +8,12 @@ authors:
 - Angela Borchers
 - Maya Fishbach
 - Claire S. Ye
-date: '2025-10-01'
+date: '2025-10-16'
 publishDate: '2026-01-14T10:43:06.168458Z'
 publication_types:
 - article-journal
-publication: '*arXiv e-prints*'
-doi: 10.48550/arXiv.2510.14363
+publication: '*The Astrophysical Journal*, 999, 236 (2026)'
+doi: 10.3847/1538-4357/ae4358
 tags:
 - High Energy Astrophysical Phenomena
 links:

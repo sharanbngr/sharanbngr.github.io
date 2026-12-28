@@ -1,6 +1,5 @@
 ---
-title: Search for Gravitational Waves from a Long-lived Remnant of the Binary Neutron
-  Star Merger GW170817
+title: 'Search for gravitational waves from a long-lived remnant of the binary neutron star merger GW170817'
 authors:
 - B.~P. Abbott
 - R. Abbott

@@ -1,6 +1,5 @@
 ---
-title: 'Mapping the gravitational-wave sky with LISA: a Bayesian spherical harmonic
-  approach'
+title: 'Mapping the Gravitational-wave Sky with LISA: A Bayesian Spherical Harmonic Approach'
 authors:
 - Sharan Banagiri
 - Alexander Criswell

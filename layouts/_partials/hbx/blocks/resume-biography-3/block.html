@@ -1,0 +1,298 @@
+{{/* Hugo Blox: Biography 3 */}}
+{{/* Documentation: https://hugoblox.com/blocks/ */}}
+{{/* License: https://github.com/HugoBlox/kit/blob/main/LICENSE.md */}}
+
+{{/* Initialise */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+
+{{ $content := $block.content }}
+{{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
+{{ $design := $block.design }}
+{{ if not (reflect.IsMap $design) }}{{ $design = dict }}{{ end }}
+
+{{ $author := "me" }}
+{{ $authorRaw := index $content "username" }}
+{{ if eq (printf "%T" $authorRaw) "string" }}
+  {{ $author = $authorRaw }}
+{{ end }}
+{{ $profile := partial "functions/get_author_profile" $author }}
+{{ $avatar := $profile.avatar }}
+{{ $headings := index $content "headings" }}
+{{ if not (reflect.IsMap $headings) }}{{ $headings = dict }}{{ end }}
+
+{{/* Avatar customization parameters */}}
+{{ $avatar_size := "large" }}
+{{ $avatar_shape := "circle" }}
+{{ $avatar_config := index $design "avatar" }}
+{{ if and $avatar_config (reflect.IsMap $avatar_config) }}
+  {{ $avatar_size_raw := index $avatar_config "size" }}
+  {{ if eq (printf "%T" $avatar_size_raw) "string" }}
+    {{ $avatar_size = $avatar_size_raw }}
+  {{ end }}
+  {{ $avatar_shape_raw := index $avatar_config "shape" }}
+  {{ if eq (printf "%T" $avatar_shape_raw) "string" }}
+    {{ $avatar_shape = $avatar_shape_raw }}
+  {{ end }}
+{{ end }}
+
+{{/* Profile name typography */}}
+{{ $name_size := "lg" }}
+{{ $name_config := index $design "name" }}
+{{ if and $name_config (reflect.IsMap $name_config) }}
+  {{ $name_size_raw := index $name_config "size" }}
+  {{ if eq (printf "%T" $name_size_raw) "string" }}
+    {{ $name_size = $name_size_raw }}
+  {{ end }}
+{{ end }}
+{{ $name_class_map := dict
+  "xs" "text-xl sm:text-2xl lg:text-3xl"
+  "sm" "text-2xl sm:text-3xl lg:text-4xl"
+  "md" "text-3xl sm:text-4xl lg:text-5xl"
+  "lg" "text-4xl sm:text-5xl lg:text-6xl"
+  "xl" "text-5xl sm:text-6xl lg:text-7xl"
+}}
+{{ $name_class := index $name_class_map $name_size | default (index $name_class_map "lg") }}
+
+{{/* Size mappings optimized for 2025 standards: display_size -> [display_px, generation_px] */}}
+{{ $size_map := dict "small" (slice "150" "300") "medium" (slice "200" "400") "large" (slice "320" "640") "xl" (slice "400" "800") "xxl" (slice "500" "1000") }}
+{{ $size_config := index $size_map $avatar_size | default (index $size_map "large") }}
+{{ $display_size := index $size_config 0 }}
+{{ $generation_size := index $size_config 1 }}
+
+{{/* Shape class mappings */}}
+{{ $shape_classes := dict "circle" "rounded-full" "square" "rounded-none" "rounded" "rounded-lg" }}
+{{ $shape_class := index $shape_classes $avatar_shape | default "rounded-full" }}
+
+{{ $banner_filename := "" }}
+{{ $banner_config := index $design "banner" }}
+{{ if and $banner_config (reflect.IsMap $banner_config) }}
+  {{ $banner_raw := index $banner_config "filename" }}
+  {{ if eq (printf "%T" $banner_raw) "string" }}
+    {{ $banner_filename = $banner_raw }}
+  {{ end }}
+{{ end }}
+
+{{ $bio_style := "" }}
+{{ $bio_config := index $design "biography" }}
+{{ if and $bio_config (reflect.IsMap $bio_config) }}
+  {{ $bio_style_raw := index $bio_config "style" }}
+  {{ if eq (printf "%T" $bio_style_raw) "string" }}
+    {{ $bio_style = $bio_style_raw }}
+  {{ end }}
+{{ end }}
+
+{{/* Site override: the profile card (left column) lives in _partials/site/profile-card.html.
+     With "wcSidebar" set, this block outputs only that card, as the fixed sidebar
+     used on every page (see hooks/body-end/profile-sidebar.html). */}}
+{{ $card := dict "avatar" $avatar "banner_filename" $banner_filename "content" $content "design" $design "display_size" $display_size "generation_size" $generation_size "name_class" $name_class "page" $page "profile" $profile "shape_class" $shape_class }}
+{{ if $.wcSidebar }}
+<aside id="profile-sidebar" class="profile-sidebar resume-biography flex flex-col items-center text-center space-y-6 md:space-y-8" aria-label="Profile">
+  {{ partial "site/profile-card.html" $card }}
+</aside>
+{{ else }}
+<div class="resume-biography py-8 px-4 sm:py-12 md:py-16 lg:py-24 xl:py-32 relative overflow-hidden">
+  {{/* Add subtle top gradient for navbar transition */}}
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
+      
+      {{/* Left Column: Flexible span */}}
+      <div class="md:col-span-4 flex flex-col items-center text-center space-y-6 md:space-y-8">
+        {{ partial "site/profile-card.html" $card }}
+      </div>
+
+      {{/* Right Column: Flexible span */}}
+      <div class="md:col-span-8">
+        
+        {{/* Bio Section */}}
+        {{ $bio_content := "" }}
+        {{ $bio_override_raw := index $content "text" }}
+        {{ if ne $bio_override_raw nil }}
+          {{ $bio_content = printf "%v" $bio_override_raw | emojify | $page.RenderString }}
+        {{ end }}
+        {{ if not $bio_content }}
+          {{ with $profile.bio }}{{ $bio_content = printf "%v" . | emojify | $page.RenderString }}{{ end }}
+        {{ end }}
+        {{ with $bio_content }}
+        <div class="mb-12">
+          <div class="flex items-center gap-4 mb-8">
+            <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center">
+              {{ partial "functions/get_icon" (dict "name" "identification" "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
+            </div>
+            {{ $i18n_about := i18n "about_me" }}
+            {{ $about_default := cond (eq $i18n_about "about_me") "Professional Summary" $i18n_about }}
+            {{ $about_heading := $about_default }}
+            {{ $about_heading_raw := index $headings "about" }}
+            {{ if eq (printf "%T" $about_heading_raw) "string" }}
+              {{ $about_heading_raw = strings.TrimSpace $about_heading_raw }}
+              {{ if ne $about_heading_raw "" }}
+                {{ $about_heading = $about_heading_raw }}
+              {{ end }}
+            {{ end }}
+            <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white tracking-tight">{{ $about_heading }}</h2>
+          </div>
+          <div class="prose prose-lg dark:prose-invert text-gray-800 dark:text-gray-200 text-base sm:text-lg leading-relaxed">
+            <div class="bio-text" {{ if $bio_style }}{{ (printf "style=\"%s\"" $bio_style) | safeHTMLAttr }}{{ end }}>
+              {{ . }}
+            </div>
+          </div>
+        </div>
+        {{ end }}
+
+        {{/* Site override: under the summary, two halves. Left: research interests,
+             then education. Right: news. */}}
+        <div class="bio-lower">
+          <div class="bio-lower-left">
+        {{/* Interests Section */}}
+        {{ $interests_raw := $profile.interests }}
+        {{ $interests := slice }}
+        {{ if reflect.IsSlice $interests_raw }}
+          {{ $interests = $interests_raw }}
+        {{ else if eq (printf "%T" $interests_raw) "string" }}
+          {{ $interests = slice $interests_raw }}
+        {{ end }}
+        {{ if gt (len $interests) 0 }}
+        <div class="mb-16">
+          <div class="flex items-center gap-4 mb-8">
+            <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center">
+              {{ partial "functions/get_icon" (dict "name" "sparkles" "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
+            </div>
+            {{ $interests_heading := i18n "interests" }}
+            {{ $interests_heading_raw := index $headings "interests" }}
+            {{ if eq (printf "%T" $interests_heading_raw) "string" }}
+              {{ $interests_heading_raw = strings.TrimSpace $interests_heading_raw }}
+              {{ if ne $interests_heading_raw "" }}
+                {{ $interests_heading = $interests_heading_raw }}
+              {{ end }}
+            {{ end }}
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white tracking-tight">{{ $interests_heading | markdownify }}</h3>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            {{ range $interests }}
+            {{ $interest := strings.TrimSpace (printf "%v" .) }}
+            {{ if $interest }}
+            <span class="inline-block bg-primary-50 dark:bg-gray-800 text-primary-800 dark:text-primary-200 text-base font-medium px-4 py-2 rounded-full border border-primary-200/50 dark:border-primary-800/50
+                           hover:bg-primary-100 
+                           dark:hover:bg-primary-500 dark:hover:text-gray-900 dark:hover:border-primary-500
+                           transition-all duration-200 cursor-default">
+              {{ $interest | markdownify | emojify }}
+            </span>
+            {{ end }}
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+
+        {{/* Education Section */}}
+        {{ $education_raw := $profile.education }}
+        {{ $education := slice }}
+        {{ if reflect.IsSlice $education_raw }}
+          {{ $education = $education_raw }}
+        {{ end }}
+        {{ if gt (len $education) 0 }}
+        <div class="mb-16">
+          <div class="flex items-center gap-4 mb-8">
+            <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center">
+              {{ partial "functions/get_icon" (dict "name" "academic-cap" "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
+            </div>
+            {{ $education_heading := i18n "education" }}
+            {{ $education_heading_raw := index $headings "education" }}
+            {{ if eq (printf "%T" $education_heading_raw) "string" }}
+              {{ $education_heading_raw = strings.TrimSpace $education_heading_raw }}
+              {{ if ne $education_heading_raw "" }}
+                {{ $education_heading = $education_heading_raw }}
+              {{ end }}
+            {{ end }}
+            <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white tracking-tight">{{ $education_heading | markdownify }}</h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            {{ range $education }}
+            {{ if reflect.IsMap . }}
+            {{ $degree := "" }}
+            {{ $degreeRaw := index . "degree" | default (index . "area") }}
+            {{ if ne $degreeRaw nil }}{{ $degree = printf "%v" $degreeRaw }}{{ end }}
+            {{ $year := "" }}
+            {{ with index . "year" }}{{ $year = printf "%v" . }}{{ end }}
+            {{ $start := "" }}
+            {{ with index . "start" }}{{ $start = printf "%v" . }}{{ end }}
+            {{ $end := "" }}
+            {{ with index . "end" }}{{ $end = printf "%v" . }}{{ end }}
+            {{ $institution := "" }}
+            {{ with index . "institution" }}{{ $institution = printf "%v" . }}{{ end }}
+            {{ $icon := "" }}
+            {{ $iconRaw := index . "icon" }}
+            {{ if eq (printf "%T" $iconRaw) "string" }}
+              {{ $icon = $iconRaw }}
+            {{ end }}
+            <div class="group h-full flex flex-col bg-gradient-to-br from-white/90 to-primary-50/30 dark:from-gray-800/90 dark:to-primary-900/20 rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300 border border-transparent hover:border-primary-200 dark:hover:border-primary-800 backdrop-blur-md">
+              <div class="flex gap-4">
+                <div class="flex-shrink-0 w-12 h-12 bg-white dark:bg-gray-800 ring-1 ring-gray-200 dark:ring-gray-700 rounded-full flex items-center justify-center shadow-md">
+                  {{ if $icon }}
+                    {{ partial "functions/get_icon" (dict "name" $icon "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
+                  {{ else }}
+                    {{ partial "functions/get_icon" (dict "name" "academic-cap" "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
+                  {{ end }}
+                </div>
+                <div class="flex-1 flex-grow">
+                  {{ if $degree }}
+                  <p class="text-xl font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                    {{ $degree }}
+                  </p>
+                  {{ end }}
+                  {{ if $year }}
+                    <p class="text-gray-500 dark:text-gray-400 text-sm mt-2">{{ $year }}</p>
+                  {{ else if $start }}
+                    <p class="text-gray-500 dark:text-gray-400 text-sm mt-2">
+                      {{/* Site override: one line, "2014 – 2021", instead of start and end on separate lines. */}}
+                      {{ $start }}{{ if $end }} – {{ $end }}{{ end }}
+                    </p>
+                  {{ end }}
+                  {{ if $institution }}
+                    <p class="text-gray-700 dark:text-gray-300 text-base">{{ $institution }}</p>
+                  {{ end }}
+                </div>
+              </div>
+            </div>
+            {{ end }}
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+          </div>
+          <div class="bio-lower-right">
+        {{/* News Section (site addition): the first few items of the list in content/news.md. */}}
+        {{ with site.GetPage "/news" }}
+          {{ $news_page := . }}
+          {{ $news_items := slice }}
+          {{ range split .RawContent "\n" }}
+            {{ with findRESubmatch `^\s*(?:[-*+]|\d+\.)\s+(.+?)\s*$` . 1 }}
+              {{ $news_items = $news_items | append (index (index . 0) 1) }}
+            {{ end }}
+          {{ end }}
+          {{ $news_count := index $content "news_count" | default 4 }}
+          {{ if gt (len $news_items) 0 }}
+          <div class="mb-16">
+            <div class="flex items-center gap-4 mb-8">
+              <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center">
+                {{ partial "functions/get_icon" (dict "name" "newspaper" "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
+              </div>
+              <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white tracking-tight">{{ $news_page.Title }}</h3>
+            </div>
+            <ol class="news-list">
+              {{ range first $news_count $news_items }}
+              <li>{{ . | markdownify }}</li>
+              {{ end }}
+            </ol>
+            {{ if gt (len $news_items) $news_count }}
+            <a class="news-more" href="{{ $news_page.RelPermalink }}">All news &rarr;</a>
+            {{ end }}
+          </div>
+          {{ end }}
+        {{ end }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{ end }}

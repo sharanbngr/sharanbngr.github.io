@@ -1,6 +1,5 @@
 ---
-title: 'Search strategies for long gravitational-wave transients: Hidden Markov model
-  tracking and seedless clustering'
+title: 'Search strategies for long gravitational-wave transients: hidden Markov model tracking and seedless clustering'
 authors:
 - Sharan Banagiri
 - Ling Sun

@@ -1,3 +1,6 @@
 {
-    "hugobloxStudio.gitAutoSync.enabled": true
+    "hugobloxStudio.gitAutoSync.enabled": true,
+    "cSpell.words": [
+        "astrostatistics"
+    ]
 }

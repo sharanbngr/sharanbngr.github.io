@@ -12,18 +12,18 @@ sections:
       text: ""
       button:
         text: "View CV"
-        url: "https://drive.google.com/open?id=1-38s10AcNuyrwlicbFjJEvtDfSszGq23&usp=drive_fs"
+        url: "https://drive.google.com/file/d/1PDZyVMV1kFPrLVqp8PR8FHQv2ahuHR3P/view"
       headings:
         about: ""
         education: ""
         experience: ""
-        interests: ""
+        interests: "Research Interests"
     design:
       background:
         gradient_mesh:
           enable: true
       name:
-        size: "md"
+        size: "sm"
       avatar:
         size: "medium"
         shape: "circle"
@@ -34,11 +34,10 @@ sections:
       title: "📚 My Research"
       subtitle: ""
       text: |-
-        I am an OzGrav Postdoctoral Fellow at Monash University where I primarily work on gravitational-wave population inference and astrostatistics. It's an exciting time in the land of gravitational-waves. Gravitational-wave detectors like [LIGO](https://www.ligo.caltech.edu/) and [Virgo](https://www.virgo-gw.eu/) have reached unprecedented sensitivies. Just within the last ten years, the [number of detected gravitational-wave mergers has surpassed 200](https://arxiv.org/abs/2508.18082). 
+        I am an OzGrav Fellow at Monash University where I primarily work on gravitational-wave population inference and astrostatistics. It's an exciting time in the land of gravitational-waves. Gravitational-wave detectors like [LIGO](https://www.ligo.caltech.edu/) and [Virgo](https://www.virgo-gw.eu/) have reached unprecedented sensitivity. Just within the last ten years, the [number of detected gravitational-wave mergers has surpassed 400](https://arxiv.org/abs/2508.18082). 
 
 
-        My research leverages these detections to study astrophysical BBHs and uncovering
-        the stellar physics that governs their properties and the environments in which they form. My work lies at the
+        My research leverages these detections to study astrophysical black holes and uncovering the stellar physics that governs their properties and the environments in which they form. My work lies at the
         interface of astrophysics and data science,  with a particular focus on Bayesian methods for inference.
     design:
       columns: "1"
@@ -52,9 +51,10 @@ sections:
           - "publications"
         featured_only: true
       sort_by: "Date"
-      count: 3
+      count: 4
     design:
       view: "article-grid"
+      columns: 2
     oe: "section-papers"
     id: "papers"
     _internalId: "section-K9mcMY6s"
@@ -70,45 +70,6 @@ sections:
       view: "citation"
     oe: "section-ddb5db8d"
     _internalId: "section-X29WoEU5"
-  - block: "collection"
-    content:
-      title: "Recent & Upcoming Talks"
-      filters:
-        folders:
-          - "events"
-    design:
-      view: "card"
-    oe: "section-talks"
-    id: "talks"
-    _internalId: "section-bNhMIzCp"
-  - block: "collection"
-    content:
-      title: "Recent News"
-      subtitle: ""
-      text: ""
-      page_type: "blog"
-      count: 10
-      filters:
-        author: ""
-        category: ""
-        tag: ""
-        exclude_featured: false
-        exclude_future: false
-        exclude_past: false
-        publication_type: ""
-      offset: 0
-      order: "desc"
-    design:
-      view: "card"
-      spacing:
-        padding:
-          - 0
-          - 0
-          - 0
-          - 0
-    oe: "section-news"
-    id: "news"
-    _internalId: "section-u-qzD5mH"
   - block: "cta-card"
     demo: true
     content:

@@ -1,5 +1,5 @@
 ---
-title: Constraining the gravitational-wave afterglow from a binary neutron star coalescence
+title: 'Constraining the Gravitational-Wave Afterglow From a Binary Neutron Star Coalescence'
 authors:
 - Sharan Banagiri
 - Michael W. Coughlin

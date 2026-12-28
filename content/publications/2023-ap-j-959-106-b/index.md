@@ -1,6 +1,5 @@
 ---
-title: Direct Statistical Constraints on the Natal Kick Velocity of a Black Hole in
-  an X-Ray Quiet Binary
+title: 'Direct Statistical Constraints on the Natal Kick velocity of a Black Hole in an X-ray Quiet Binary'
 authors:
 - Sharan Banagiri
 - Zoheyr Doctor

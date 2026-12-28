@@ -1,6 +1,5 @@
 ---
-title: 'Data quality up to the third observing run of advanced LIGO: Gravity Spy glitch
-  classifications'
+title: 'Data quality up to the third observing run of Advanced LIGO: Gravity Spy glitch classifications'
 authors:
 - J. Glanzer
 - S. Banagiri

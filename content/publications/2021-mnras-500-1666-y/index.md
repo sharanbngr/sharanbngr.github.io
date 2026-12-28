@@ -1,6 +1,5 @@
 ---
-title: Searching for cross-correlation between stochastic gravitational-wave background
-  and galaxy number counts
+title: 'Searching for Cross-Correlation Between Stochastic Gravitational Wave Background and Galaxy Number Counts'
 authors:
 - Kate Z. Yang
 - Vuk Mandic

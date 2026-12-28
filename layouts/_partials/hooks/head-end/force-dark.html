@@ -1,0 +1,8 @@
+{{/* The site is dark-only (see params.yaml: theme.mode dark, theme_toggle false).
+     Clear any light/dark choice a visitor saved before the toggle was removed,
+     and apply dark mode immediately so the page never flashes light. */}}
+<script>
+  try { localStorage.removeItem('wc-color-theme'); } catch (e) {}
+  document.documentElement.classList.add('dark');
+  document.documentElement.style.colorScheme = 'dark';
+</script>

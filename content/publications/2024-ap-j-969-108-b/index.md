@@ -1,6 +1,5 @@
 ---
-title: Visualizing the Number of Existing and Future Gravitational-wave Detections
-  from Merging Double Compact Objects
+title: 'Visualizing the Number of Existing and Future Gravitational-Wave Detections from Merging Double Compact Objects'
 authors:
 - Floor S. Broekgaarden
 - Sharan Banagiri

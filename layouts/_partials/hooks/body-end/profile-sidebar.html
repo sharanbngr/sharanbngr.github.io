@@ -1,0 +1,12 @@
+{{/* Fixed profile sidebar on every page: the homepage bio block's left column
+     (photo, name, role, CV button, links), rendered with the homepage's
+     settings for that block. Shown on large screens only; see the
+     "Profile sidebar" rules in assets/css/hbx/blocks/site-overrides/style.css. */}}
+{{ $home := site.Home }}
+{{ $bio := false }}
+{{ range $home.Params.sections }}
+  {{ if and (not $bio) (eq (index . "block") "resume-biography-3") }}{{ $bio = . }}{{ end }}
+{{ end }}
+{{ with $bio }}
+  {{ partial "hbx/blocks/resume-biography-3/block.html" (dict "wcPage" $home "wcBlock" . "wcSidebar" true) }}
+{{ end }}
