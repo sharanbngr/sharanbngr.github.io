@@ -34,7 +34,7 @@ sections:
       title: "📚 My Research"
       subtitle: ""
       text: |-
-        I am an OzGrav Fellow at Monash University where I primarily work on gravitational-wave population inference and astrostatistics. It's an exciting time in the land of gravitational-waves. Gravitational-wave detectors like [LIGO](https://www.ligo.caltech.edu/) and [Virgo](https://www.virgo-gw.eu/) have reached unprecedented sensitivity. Just within the last ten years, the [number of detected gravitational-wave mergers has surpassed 400](https://arxiv.org/abs/2508.18082). 
+        I am an OzGrav Fellow at Monash University where I primarily work on gravitational-wave population inference and astrostatistics. It's an exciting time in the land of gravitational-waves. Gravitational-wave detectors like [LIGO](https://www.ligo.caltech.edu/) and [Virgo](https://www.virgo-gw.eu/) have reached unprecedented sensitivity. Just within the last ten years, the [number of detected gravitational-wave mergers has reached nearly 500](https://arxiv.org/abs/2612.23563). 
 
 
         My research leverages these detections to study astrophysical black holes and uncovering the stellar physics that governs their properties and the environments in which they form. My work lies at the
