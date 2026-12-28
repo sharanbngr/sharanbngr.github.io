@@ -14,7 +14,7 @@
 /* Homepage biography: no extra band under the navbar.
    The block adds up to 8rem of its own padding on top of the section's. */
 .hbb-section:has(> .resume-biography) {
-  padding-top: 4;
+  padding-top: 4rem; /* always give a unit: a bare "4" is ignored locally but becomes 4px on the live site */
 }
 .resume-biography {
   padding-top: 2rem;
